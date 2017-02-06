@@ -53,7 +53,7 @@ Some expressions spawn new variable scopes in order to evaluate sub-expressions.
 
 |     | boolean | integer | string | list | map | function |
 |-----|---------|---------|--------|------|-----|----------|
-|boolean| | `false` -> `0`<br>`true` -> `1` | `false` -> `""`<br>`true` -> `"true"` | singleton^1 | singleton^2 | generator^3 |
+|boolean| | `false` -> `0`<br>`true` -> `1` | `false` -> `""`<br>`true` -> `"true"` | singleton<sup>1</sup> | singleton^2 | generator^3 |
 
 # Operator precedence
 
