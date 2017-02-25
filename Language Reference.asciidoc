@@ -1,6 +1,5 @@
 [[data-types]]
-Data types
-----------
+== Data types
 
 [[scalar-types]]
 Scalar types
