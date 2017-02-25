@@ -679,7 +679,10 @@ Boolean operators
 `_expr_ *or* _expr_`
 ====
 
-	_expr_ *or* _expr_
+****
+`_expr_ *or* _expr_`
+****
+
 
 ....
 _expr_ *or* _expr_
