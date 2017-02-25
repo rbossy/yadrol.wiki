@@ -675,9 +675,9 @@ return the element named __name__, otherwise raise an error.
 Boolean operators
 ~~~~~~~~~~~~~~~~~
 
-****
-+_expr_ *or* _expr_+
-****
+====
+`_expr_ *or* _expr_`
+====
 
 	_expr_ *or* _expr_
 
