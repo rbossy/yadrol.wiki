@@ -1,7 +1,6 @@
 [[std]]
-std
----
+== std
 
 [[bol]]
- BoL
-----
+== BoL
+
