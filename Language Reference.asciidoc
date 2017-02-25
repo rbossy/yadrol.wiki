@@ -1,3 +1,791 @@
-[[yadrol-language-reference]]
-Yadrol Language Reference
--------------------------
+[[data-types]]
+Data types
+----------
+
+[[scalar-types]]
+Scalar types
+~~~~~~~~~~~~
+
+[[undef]]
+undef
+^^^^^
+
+`undef` type has a single value: `undef`. This value usually means an
+undefined value, or an uninitialized variable.
+
+[[boolean]]
+boolean
+^^^^^^^
+
+`boolean` type has two values: `true` and `false`.
+
+[[integer]]
+integer
+^^^^^^^
+
+`integer` values are represented as 64-bit signed integers.
+
+[[string]]
+string
+^^^^^^
+
+`string` are immutable sequence of Unicode characters.
+
+[[container-types]]
+Container types
+~~~~~~~~~~~~~~~
+
+[[list]]
+list
+^^^^
+
+Lists are ordered collections of elements. Each element is addressed by
+its position in the list. Element positions are 1-based.
+
+[[map]]
+map
+^^^
+
+Maps are collections of key-value pairs. Keys are unique strings within
+a map.
+
+The insert order of keys is preserved.
+
+[[functions]]
+Functions
+~~~~~~~~~
+
+Functions are callable expressions within their own variable scope.
+Functions are first-class values, they can be assigned and returned.
+
+[[evaluation-model]]
+Evaluation model
+----------------
+
+[[variable-scopes]]
+Variable scopes
+~~~~~~~~~~~~~~~
+
+Expressions are evaluated within the context of a variable scope. A
+variable scope is a mapping from variable names to values. A variable
+scope may have a parent scope. When looking for a variable for value
+retrieval or assignation, Yadrol will search in the current scope, then
+its parent, etc. When assigning to a variable that has not been found,
+Yadrol creates it in the current scope.
+
+Some expressions spawn new variable scopes in order to evaluate
+sub-expressions.
+
+[[data-conversion]]
+Data conversion
+~~~~~~~~~~~~~~~
+
+[[conversion-to-boolean]]
+Conversion to boolean
+^^^^^^^^^^^^^^^^^^^^^
+
+[[from-undef]]
+From undef
+++++++++++
+
+`undef` converts to `false`.
+
+[[from-integer]]
+From integer
+++++++++++++
+
+`0` converts to `false`, all other values convert to `true`
+
+[[from-string]]
+From string
++++++++++++
+
+The empty string converts to `false`, all other strings convert to
+`true`.
+
+[[from-list]]
+From list
++++++++++
+
+The empty list converts to `false`, non-empty lists convert to `true`.
+
+[[from-map]]
+From map
+++++++++
+
+The empty map converts to `false`, non-empty maps convert to `true`.
+
+[[from-function]]
+From function
++++++++++++++
+
+If the function takes no argument, then its body is evaluated as a
+boolean.
+
+Other functions convert to `false`.
+
+[[conversion-to-integer]]
+Conversion to integer
+^^^^^^^^^^^^^^^^^^^^^
+
+[[from-undef-1]]
+From undef
+++++++++++
+
+`undef` converts to `0`.
+
+[[from-boolean]]
+From boolean
+++++++++++++
+
+`false` converts to `0`.
+
+`true` converts to `1`.
+
+[[from-string-1]]
+From string
++++++++++++
+
+Strings are converted to integer by parsing its contents assuming the
+number is written in base 10.
+
+If the contents cannot be parsed as an integer, the the string converts
+to `0`.
+
+[[from-list-1]]
+From list
++++++++++
+
+A list converts into the sum of each of its elements. If an element is
+not an integer, then it is converted to an integer.
+
+The empty list converts to `0`
+
+[[from-map-1]]
+From map
+++++++++
+
+A map converts into the sum of each of its values. If a value is not an
+integer, then it is converted to an integer. Map keys do not enter into
+account in the conversion.
+
+The empty map converts to `0`
+
+[[from-function-1]]
+From function
++++++++++++++
+
+If the function takes no argument, then its body is evaluated as an
+integer.
+
+Other functions convert to an undefined integer. Two identical functions
+always convert to the same integer.
+
+[[conversion-to-string]]
+Conversion to string
+^^^^^^^^^^^^^^^^^^^^
+
+[[from-undef-2]]
+From undef
+++++++++++
+
+`undef` converts to the empty string.
+
+[[from-boolean-1]]
+From boolean
+++++++++++++
+
+`false` converts to the empty string.
+
+`true` converts to `"true"`.
+
+[[from-integer-1]]
+From integer
+++++++++++++
+
+An integer converts to a string that represents the number in base 10.
+
+[[from-list-2]]
+From list
++++++++++
+
+A list converts to the concatenation of each of its elements. If an
+element is not a string, then it is converted to a string.
+
+The empty list converts to the empty string.
+
+[[from-map-2]]
+From map
+++++++++
+
+A map converts to the concatenation of each of its values. If a value is
+not a string, then it is converted to a string. Map keys do not enter
+into account in the conversion.
+
+The empty map converts to the empty string.
+
+[[from-function-2]]
+From function
++++++++++++++
+
+If the function takes no argument, then its body is evaluated as a
+string.
+
+Other functions convert to an undefined string. Two identical functions
+always convert to the same string.
+
+[[conversion-to-list]]
+Conversion to list
+^^^^^^^^^^^^^^^^^^
+
+[[from-undef-3]]
+From undef
+++++++++++
+
+`undef` converts into an empy list.
+
+[[from-boolean-integer-or-string]]
+From boolean, integer, or string
+++++++++++++++++++++++++++++++++
+
+A Scalar converts into a list with a single element.
+
+[[from-map-3]]
+From map
+++++++++
+
+A map converts into a list that contains all the values. The key insert
+order is preserved in the list.
+
+[[from-function-3]]
+From function
++++++++++++++
+
+If the function takes no argument, then its body is evaluated as a list.
+
+Other functions convert to singleton list as for scalars.
+
+[[conversion-to-map]]
+Conversion to map
+^^^^^^^^^^^^^^^^^
+
+[[from-undef-4]]
+From undef
+++++++++++
+
+`undef` converts into an empy map.
+
+[[from-boolean-integer-or-string-1]]
+From boolean, integer, or string
+++++++++++++++++++++++++++++++++
+
+A Scalar converts into a map with a single value, the key is `"_"`.
+
+[[from-list-3]]
+From list
++++++++++
+
+A list converts into a map that contains all the elements. The keys are
+string representations of the element index.
+
+[[from-function-4]]
+From function
++++++++++++++
+
+If the function takes no argument, then its body is evaluated as a map.
+
+Other functions convert to singleton map as for scalars.
+
+[[conversion-to-function]]
+Conversion to function
+^^^^^^^^^^^^^^^^^^^^^^
+
+Non-function values convert into a function that takes no argument. The
+body of this function evaluates to a value equal to the original.
+
+[[operator-precedence]]
+Operator precedence
+-------------------
+
+[width="50%",cols="^45%,^55%",options="header",]
+|=======================================================================
+|*Operators* |*Associative*
+|`;` |yes
+
+|`=` |no
+
+|`if`/`then`/`else` `for`/`in`/`if` `repeat`/`if`/`while` |no
+
+|`or` |yes
+
+|`and` |yes
+
+|`not` |no
+
+|`===` `!==` `==` `!=` `>` `<` `>=` `<=` |no
+
+|`in` |no
+
+|`<<` |no
+
+|`..` |no
+
+|`+` `-` |yes
+
+|`*` `/` `%` |yes
+
+|`+`1 `-`1 |no
+
+|`highest` `lowest` `first` `mast` `of` |no
+
+|`draw` |no
+
+|`d` |no
+
+|`count` `sorted` `reversed` `shuffled` `string` `boolean` `integer`
+`list` `map` `count` `count` `count` `count` `count` |no
+
+|`.` `[]`2 `()`3 |yes
+|=======================================================================
+
+1 Unary sign operator 2 Subscript brackets 3 Function call
+
+[[language-constructs]]
+Language constructs
+-------------------
+
+[[literals]]
+Literals
+~~~~~~~~
+
+[[undef-1]]
+Undef
+^^^^^
+
+....
+**undef**
+....
+
+[[boolean-1]]
+Boolean
+^^^^^^^
+
+....
+**false**
+**true**
+....
+
+[[integer-1]]
+Integer
+^^^^^^^
+
+....
+**[0-9]+**
+....
+
+[[string-1]]
+String
+^^^^^^
+
+....
+**"**...**"**
+....
+
+[[character-escape]]
+Character escape
+++++++++++++++++
+
+Characters may be escaped with a backslash (`\\`).
+
+[cols="^,^",options="header",]
+|======================
+|*Escape* |*Effect*
+|`\\n` |newline
+|`\\r` |carriage return
+|`\\t` |horizontal tab
+|`\\*x*` |_x_
+|======================
+
+[[expression-interpolation]]
+Expression interpolation
+++++++++++++++++++++++++
+
+A sequence of character enclosed by a pair of dollar signs (`$`) is
+parsed as an expression and replaced by evaluating this expression as a
+string.
+
+[[identifiers]]
+Identifiers
+~~~~~~~~~~~
+
+....
+[A-Z_a-z][0-9A-Z_a-z]*
+**'** ... **'**
+....
+
+Identifiers start with a letter or an undescore character and may be
+followed by zero or several letters, digits, or underscore. Identifiers
+that contain any other characters must be enclosed between single
+quotes.
+
+An identifier is an expression that evaluates to the value assigned to a
+variable in the current scope or its parent.
+
+[[arithmetic-operators]]
+Arithmetic operators
+~~~~~~~~~~~~~~~~~~~~
+
+....
+*expr* **+** *expr*
+*expr* **-** *expr*
+*expr* ***** *expr*
+*expr* **/** *expr*
+*expr* **%** *expr*
+....
+
+The left and right expressions are evaluated as integers, then the
+arthmetic operator is applied.
+
+[cols="^,^",options="header",]
+|=======================
+|*Operator* |*Operation*
+|`+` |addition
+|`-` |substraction
+|`*` |multiplication
+|`/` |integer division
+|`%` |division remainder
+|=======================
+
+[[import]]
+Import
+~~~~~~
+
+....
+**import** [*obj* **=**] *address* [**:** *name* *name* ...]
+....
+
+Look for a stream of Yadrol expressions, and evaluates it.
+
+_address_ is an identifier that represents the location where Yadrol
+will look for the stream.
+
+The expression in the stream is evaluated in a fresh scope, then this
+scope is merged in the current scope. Therefore the imported variables
+will not be visible outside the current scope.
+
+_name_ are identifiers that specify the names in the import scope that
+will be merged. If no name is specified, then all variables are visible
+in the current scope.
+
+_obj_ is an identifier, if it is specified then the scope in which the
+stream is evaluated is not merged into the current scope. Instead the
+scope is stored as an object in the variable named _obj_ in the current
+scope. The imported names are accessible through subscript constructs.
+
+[[addresses]]
+Addresses
+^^^^^^^^^
+
+The command-line tool accept the following addresses:
+
+* standard library name, see XXX
+* path to a Yadrol file, relative paths will be searched in the input
+paths
+* URL that points to a Yadrol file
+
+[[control-structures]]
+Control structures
+~~~~~~~~~~~~~~~~~~
+
+[[grouping]]
+Grouping
+^^^^^^^^
+
+....
+**(** *expr* **)**
+....
+
+Parentheses are used to override operator precedence.
+
+[[sequence]]
+Sequence
+^^^^^^^^
+
+....
+*expr* **;** *expr* [**;** *expr* ...]
+....
+
+In the sequence, the expressions are evaluated in order. The value of
+the sequence is the value of the last expression in the sequence, the
+values of the preceding expressions are discarded.
+
+[[conditional]]
+Conditional
+^^^^^^^^^^^
+
+....
+**if** *condition* **then** *texpr* **else** *fexpr*
+....
+
+_condition_ is evaluated as a boolean. If the result is `true`, then
+_texpr_ is evaluated, otherwise _fexpr_ is evaluated.
+
+[[for-loops]]
+For loops
+^^^^^^^^^
+
+....
+[*out*] **for** [[*index* **,**] *item* **in**] *container* [**if** *condition*]
+....
+
+Evaluates _container_ as a list or a map, then iterates through the
+elements to produce a list or a map.
+
+If _out_ is specified, then it is evaluated for each element of
+_container_ and the values are stored in the result. If _out_ is
+omitted, then the result contains the elements of __container__.
+
+If _condition_ is specified, then it is evaluated as a boolean for each
+element of __container__. An element is added to the result only if the
+value is `true`.
+
+_container_ is evaluated in the current scope. _out_ and _condition_ are
+evaluated in a fresh scope, with the current scope as parent. The
+current _container_ item is stored in the variable specified by the
+_item_ identifier. If _item_ is omitted, then the current element is
+stored in a variable named `_`.
+
+If the _index_ identifier is specified, then the index of the current
+element is stored in this variable. When _container_ is a map, then
+_index_ contains the name of the current element. If _index_ is omitted,
+then the index of the current element is not available.
+
+If _condition_ is a comparison between _item_ and something, then the
+left part of the comparison can be omitted.
+
+Both _out_ and _condition_ are optional, but either one must be present.
+
+[[repeat-loops]]
+Repeat loops
+^^^^^^^^^^^^
+
+....
+**repeat** *expr* **if** *condition*
+**repeat** *expr* **while** *condition*
+**while** *condition* **repeat** *expr*
+....
+
+In the first form, evaluate __expr__, then evaluates _condition_ as a
+boolean. If the result of _condition_ is `true`, then evaluate _expr_
+again. The result is an array containing the first, and possibly the
+second, result of the evaluation of __expr__.
+
+In the second form, _expr_ and _condition_ are evaluated again until
+_condition_ evaluates to `false`. The result is a list with at least one
+element containing the successive values of __expr__.
+
+The third form resembles the second but _condition_ is evaluated before
+__expr__. The result is a list, possibly empty, containing the
+successive values of __expr__.
+
+_expr_ and _condition_ are evaluated in a fresh scope with the current
+scope as parent. In the first and second forms the result of the last
+evaluation of _expr_ is accessible to _cond_ through the variable named
+`_`.
+
+If _condition_ is a comparison between _item_ and something, then the
+left part of the comparison can be omitted.
+
+[[conversion]]
+Conversion
+~~~~~~~~~~
+
+....
+**string** *expr*
+**boolean** *expr*
+**integer** *expr*
+**list** *expr*
+**map** *expr*
+....
+
+Evaluate _expr_ forcing the evaluation type.
+
+[[list-constructor]]
+List constructor
+~~~~~~~~~~~~~~~~
+
+....
+**[]**
+**[** *item* **,** *item* **,** ... **]**
+....
+
+Evaluate each _item_ expression and return a list containing the
+results.
+
+[[map-constructor]]
+Map constructor
+~~~~~~~~~~~~~~~
+
+....
+**{}**
+**{** *name* **:** *item* **,** *name* **:** *item* ... **}**
+....
+
+Evaluate each _item_ expression and return a map containing the results,
+the name of each item is specified by the _name_ identifiers.
+
+[[subscript]]
+Subscript
+~~~~~~~~~
+
+....
+*container* **[** *index** **]**
+*map* **.** *name*
+....
+
+In the first form, _container_ and _index_ are evaluated. The returned
+value depends on the type of _container_ and of __index__:
+
+If _container_ is a list, and _index_ an integer, then return the
+element in the list at position __index__. The list position start at 1,
+the first element has position 1. If _index_ is zero or negative, or if
+_index_ is greater than the length of the list, then the subscript
+expression raises an error.
+
+If _container_ is a map, and _index_ a string, then return the element
+in the map named __index__. If there is no element in the map named
+__index__, then return `undef`.
+
+If _index_ is a list, then return a list with as many elements in
+__index__. Each element is the subscript of _container_ with the _index_
+element.
+
+If _index_ is a map, then return a map with the same names as in
+__index__. Each element is the subscript of _container_ with the _index_
+element.
+
+If _index_ is `undef`, a boolean, or a function, then the subscript
+expression raises an error.
+
+In the second form, _name_ is an identifier. If _map_ is a map, then
+return the element named __name__, otherwise raise an error.
+
+[[boolean-operators]]
+Boolean operators
+~~~~~~~~~~~~~~~~~
+
+....
+*expr* **or** *expr*
+*expr* **and** *expr*
+**not** *expr*
+....
+
+Apply logical operations on expressions. `**or**` and `**and**`
+operators are short-circuited. The `**or**` operator does not evaluate
+the right operand if the left operand evaluates as `true`. The `**and**`
+operator does not evaluate the right operand if the left operand
+evaluates as `false`.
+
+[[comparison-operators]]
+Comparison operators
+~~~~~~~~~~~~~~~~~~~~
+
+[[arithmetic-comparison]]
+Arithmetic comparison
+^^^^^^^^^^^^^^^^^^^^^
+
+....
+*left* **==** *right*
+*left* **!=** *right*
+*left* **<** *right*
+*left* **>** *right*
+*left* **<=** *right*
+*left* **>=** *right*
+....
+
+Evaluate _left_ and _right_ as integers, then return `true` if the
+comparison is verified, otherwise `false`.
+
+[[general-comparison]]
+General comparison
+^^^^^^^^^^^^^^^^^^
+
+....
+*left* === *right*
+*left* !== *right*
+....
+
+Evaluate _left_ and __right__, then return `true` if the comparison is
+verified, otherwise `false`.
+
+The `===` operator is verified if both operands are of the same type and
+represent the same value. Lists are considered equal, if and only if
+they are of the same length and each corresponding element is equal.
+Maps are considered equal, if and only if they have the same set of
+names and each corresponding element is equal. Functions are considered
+equal, if and only if their argument sets are equal, and their bodies
+are equal, and their parent scopes are the same.
+
+[[assignment]]
+Assignment
+~~~~~~~~~~
+
+....
+*lvalue* **=** *rvalue*
+....
+
+Evaluate _rvalue_ and assigns the result to the _lvalue_ expression.
+
+[[variable]]
+Variable
+^^^^^^^^
+
+If _lvalue_ is an identifier, then the value is stored in the specified
+variable in the current scope.
+
+[[subscript-1]]
+Subscript
+^^^^^^^^^
+
+If _lvalue_ is a subscript, then the lef
+
+[[dice]]
+Dice
+~~~~
+
+[[single-die]]
+Single Die
+^^^^^^^^^^
+
+....
+**d** *type*
+....
+
+Evaluate _type_ and return a die roll of the specified type.
+
+The roll depends on the type of __type__:
+
+[width="30%",cols="^50%,^50%",options="header",]
+|=======================================================================
+|*Type* |*Roll*
+|integer |A random integer between 1 and __type__, inclusive
+
+|list |A random element in the list, the list remains unchanged
+
+|map |A random entry in the map, the map remains unchanged, the result
+is a single-entry map
+
+|function |Call the function with empty arguments
+|=======================================================================
+
+[[multiple-dice]]
+Multiple dice
+^^^^^^^^^^^^^
+
+[[native]]
+Native
+~~~~~~
+
+[[scopes]]
+Scopes
+~~~~~~
