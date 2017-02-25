@@ -1,0 +1,5 @@
+[[testdoc]]
+Testdoc
+-------
+
+test a doc book
