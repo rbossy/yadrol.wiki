@@ -267,40 +267,23 @@ body of this function evaluates to a value equal to the original.
 |=======================================================================
 |*Operators* |*Associative*
 |`;` |yes
-
 |`=` |no
-
 |`if` `then` `else` `for` `in` `if` `repeat` `if` `while` |no
-
 |`or` |yes
-
 |`and` |yes
-
 |`not` |no
-
 |`===` `!==` `==` `!=` `>` `<` `>=` `<=` |no
-
 |`in` |no
-
 |`<<` |no
-
 |`..` |no
-
 |`+` `-` |yes
-
 |`*` ` ` `%` |yes
-
 |`+` `-`^1^ |no
-
 |`highest` `lowest` `first` `mast` `of` |no
-
 |`draw` |no
-
 |`d` |no
-
 |`count` `sorted` `reversed` `shuffled` `string` `boolean` `integer`
 `list` `map` `count` `count` `count` `count` `count` |no
-
 |`.` `[]`^2^  `()`^3^ |yes
 |=======================================================================
 
@@ -331,8 +314,8 @@ body of this function evaluates to a value equal to the original.
 ====
 ++++
 <code>
-<b>false</b><br>
-<b>true</b>
+<p><b>false</b></p>
+<p><b>true</b></p>
 </code>
 ++++
 ====
@@ -354,7 +337,7 @@ body of this function evaluates to a value equal to the original.
 ====
 ++++
 <code>
-<b>"</b>*...*<b>"</b>
+<b>"</b>...<b>"</b>
 </code>
 ++++
 ====
