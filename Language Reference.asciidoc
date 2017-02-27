@@ -317,31 +317,31 @@ body of this function evaluates to a value equal to the original.
 [[undef-1]]
 ==== Undef
 
-====
-*undef*
-====
+****
++*undef*+
+****
 
 [[boolean-1]]
 ==== Boolean
 
-====
-*false* +
-*true*
-====
+****
++*false*+ +
++*true*+
+****
 
 [[integer-1]]
 ==== Integer
 
-====
-[0-9]+
-====
+****
++[0-9]+ +++
+****
 
 [[string-1]]
 ==== String
 
-====
-*"*...*"*
-====
+****
++*"*...*"*+
+****
 
 [[character-escape]]
 ===== Character escape
@@ -367,10 +367,10 @@ string.
 [[identifiers]]
 ==== Identifiers
 
-====
-[A-Z_a-z][0-9A-Z_a-z] +
-*'*...*'*
-====
+****
++[A-Z_a-z][0-9A-Z_a-z]+ +++ +
++*'*...*'*+
+****
 
 Identifiers start with a letter or an undescore character and may be
 followed by zero or several letters, digits, or underscore. Identifiers
@@ -383,13 +383,13 @@ variable in the current scope or its parent.
 [[arithmetic-operators]]
 === Arithmetic operators
 
-====
-_expr_ *+* _expr_ +
-_expr_ *-* _expr_ +
-_expr_ *** _expr_ +
-_expr_ */* _expr_ +
-_expr_ *%* _expr_ +
-====
+****
++_expr_+ *+++* +_expr_+ +
++_expr_ *-* _expr_+ +
++_expr_ *** _expr_+ +
++_expr_ */* _expr_+ +
++_expr_ *%* _expr_+ +
+****
 
 The left and right expressions are evaluated as integers, then the
 arthmetic operator is applied.
@@ -407,9 +407,9 @@ arthmetic operator is applied.
 [[import]]
 === Import
 
-====
-*import* [_obj_ *=*] _address_ [*:* _name_ _name_ ...]
-====
+****
++*import* [_obj_ *=*] _address_ [*:* _name_ _name_ ...]+
+****
 
 Look for a stream of Yadrol expressions, and evaluates it.
 
@@ -445,18 +445,18 @@ paths
 [[grouping]]
 ==== Grouping
 
-====
-*(* _expr_ *)*
-====
+****
++*(* _expr_ *)*+
+****
 
 Parentheses are used to override operator precedence.
 
 [[sequence]]
 ==== Sequence
 
-====
-_expr_ *;* _expr_ [*;* _expr_ ...]
-====
+****
++_expr_ *;* _expr_ [*;* _expr_ ...]+
+****
 
 In the sequence, the expressions are evaluated in order. The value of
 the sequence is the value of the last expression in the sequence, the
@@ -465,9 +465,9 @@ values of the preceding expressions are discarded.
 [[conditional]]
 ==== Conditional
 
-====
-*if* _condition_ *then* _texpr_ *else* _fexpr_
-====
+****
++*if* _condition_ *then* _texpr_ *else* _fexpr_+
+****
 
 _condition_ is evaluated as a boolean. If the result is `true`, then
 _texpr_ is evaluated, otherwise _fexpr_ is evaluated.
@@ -475,9 +475,9 @@ _texpr_ is evaluated, otherwise _fexpr_ is evaluated.
 [[for-loops]]
 ==== For loops
 
-====
-\[_out_] *for* [[_index_ *,*] _item_ *in*] _container_ [*if* _condition_]
-====
+****
++[_out_] *for* [[_index_ *,*] _item_ *in*] _container_ [*if* _condition_]+
+****
 
 Evaluates _container_ as a list or a map, then iterates through the
 elements to produce a list or a map.
@@ -509,11 +509,11 @@ Both _out_ and _condition_ are optional, but either one must be present.
 [[repeat-loops]]
 ==== Repeat loops
 
-====
-*repeat* _expr_ *if* _condition_ +
-*repeat* _expr_ *while* _condition_ +
-*while* _condition_ *repeat* _expr_
-====
+****
++*repeat* _expr_ *if* _condition_+ +
++*repeat* _expr_ *while* _condition_+ +
++*while* _condition_ *repeat* _expr_+
+****
 
 In the first form, evaluate __expr__, then evaluates _condition_ as a
 boolean. If the result of _condition_ is `true`, then evaluate _expr_
@@ -539,23 +539,23 @@ left part of the comparison can be omitted.
 [[conversion]]
 === Conversion
 
-====
-*string* _expr_ +
-*boolean* _expr_ +
-*integer* _expr_ +
-*list* _expr_ +
-*map* _expr_
-====
+****
++*string* _expr_+ +
++*boolean* _expr_+ +
++*integer* _expr_+ +
++*list* _expr_+ +
++*map* _expr_+
+****
 
 Evaluate _expr_ forcing the evaluation type.
 
 [[list-constructor]]
 === List constructor
 
-====
-*[]* +
-*[* _item_ *,* _item_ *,* ... *]*
-====
+****
++*[]*+ +
++*[* _item_ *,* _item_ *,* ... *]*+
+****
 
 Evaluate each _item_ expression and return a list containing the
 results.
@@ -563,10 +563,10 @@ results.
 [[map-constructor]]
 === Map constructor
 
-====
-*{}* +
-*{* _name_ *:* _item_ *,* _name_ *:* _item_ ... *}*
-====
+****
++*{}*+ +
++*{* _name_ *:* _item_ *,* _name_ *:* _item_ ... *}*+
+****
 
 Evaluate each _item_ expression and return a map containing the results,
 the name of each item is specified by the _name_ identifiers.
@@ -574,10 +574,10 @@ the name of each item is specified by the _name_ identifiers.
 [[subscript]]
 === Subscript
 
-====
-_container_ *[* _index_ *]* +
-_map_ *.* _name_
-====
+****
++_container_ *[* _index_ *]*+ +
++_map_ *.* _name_+
+****
 
 In the first form, _container_ and _index_ are evaluated. The returned
 value depends on the type of _container_ and of __index__:
@@ -609,11 +609,11 @@ return the element named __name__, otherwise raise an error.
 [[boolean-operators]]
 === Boolean operators
 
-====
-_expr_ *or* _expr_ +
-_expr_ *and* _expr_ +
-*not* _expr_
-====
+****
++_expr_ *or* _expr_+ +
++_expr_ *and* _expr_+ +
++*not* _expr_+
+****
 
 Apply logical operations on expressions. `or` and `and`
 operators are short-circuited. The `or` operator does not evaluate
@@ -627,14 +627,14 @@ evaluates as `false`.
 [[arithmetic-comparison]]
 ==== Arithmetic comparison
 
-====
-_left_ *==* _right_ +
-_left_ *!=* _right_ +
-_left_ *<* _right_ +
-_left_ *>* _right_ +
-_left_ *<=* _right_ +
-_left_ *>=* _right_
-====
+****
++_left_ *==* _right_+ +
++_left_ *!=* _right_+ +
++_left_ *<* _right_+ +
++_left_ *>* _right_+ +
++_left_ *<=* _right_+ +
++_left_ *>=* _right_+
+****
 
 Evaluate _left_ and _right_ as integers, then return `true` if the
 comparison is verified, otherwise `false`.
@@ -642,10 +642,10 @@ comparison is verified, otherwise `false`.
 [[general-comparison]]
 ==== General comparison
 
-====
-_left_ *===* _right_ +
-_left_ *!==* _right_
-====
+****
++_left_ *===* _right_+ +
++_left_ *!==* _right_+
+****
 
 Evaluate _left_ and __right__, then return `true` if the comparison is
 verified, otherwise `false`.
@@ -661,9 +661,9 @@ are equal, and their parent scopes are the same.
 [[assignment]]
 === Assignment
 
-====
-_lvalue_ *=* _rvalue_
-====
+****
++_lvalue_ *=* _rvalue_+
+****
 
 Evaluate _rvalue_ and assigns the result to the _lvalue_ expression.
 
@@ -684,9 +684,9 @@ If _lvalue_ is a subscript, then the lef
 [[single-die]]
 ==== Single Die
 
-====
-*d* _type_
-====
+****
++*d* _type_+
+****
 
 Evaluate _type_ and return a die roll of the specified type.
 
