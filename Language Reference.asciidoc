@@ -317,31 +317,47 @@ body of this function evaluates to a value equal to the original.
 [[undef-1]]
 ==== Undef
 
-****
-+*undef*+
-****
+====
+++++
+<code>
+<b>undef</b>
+</code>
+++++
+====
 
 [[boolean-1]]
 ==== Boolean
 
-****
-+*false*+ +
-+*true*+
-****
+====
+++++
+<code>
+<b>false</b><br>
+<b>true</b>
+</code>
+++++
+====
 
 [[integer-1]]
 ==== Integer
 
-****
-+[0-9]+ +++
-****
+====
+++++
+<code>
+[0-9]+
+</code>
+++++
+====
 
 [[string-1]]
 ==== String
 
-****
-+*"*...*"*+
-****
+====
+++++
+<code>
+<b>"</b>*...*<b>"</b>
+</code>
+++++
+====
 
 [[character-escape]]
 ===== Character escape
@@ -367,10 +383,14 @@ string.
 [[identifiers]]
 ==== Identifiers
 
-****
-+[A-Z_a-z][0-9A-Z_a-z]+ +++ +
-+*'*...*'*+
-****
+====
+++++
+<code>
+[A-Z_a-z][0-9A-Z_a-z]+<br>
+<b>'</b>...<b>'</b>
+</code>
+++++
+====
 
 Identifiers start with a letter or an undescore character and may be
 followed by zero or several letters, digits, or underscore. Identifiers
@@ -383,13 +403,17 @@ variable in the current scope or its parent.
 [[arithmetic-operators]]
 === Arithmetic operators
 
-****
-+_expr_+ *+++* +_expr_+ +
-+_expr_ *-* _expr_+ +
-+_expr_ *** _expr_+ +
-+_expr_ */* _expr_+ +
-+_expr_ *%* _expr_+ +
-****
+====
+++++
+<code>
+<i>expr</i> <b>+</b> <i>expr</i><br>
+<i>expr</i> <b>-</b> <i>expr</i><br>
+<i>expr</i> <b>*</b> <i>expr</i><br>
+<i>expr</i> <b>/</b> <i>expr</i><br>
+<i>expr</i> <b>%</b> <i>expr</i>
+</code>
+++++
+====
 
 The left and right expressions are evaluated as integers, then the
 arthmetic operator is applied.
@@ -407,9 +431,13 @@ arthmetic operator is applied.
 [[import]]
 === Import
 
-****
-+*import* [_obj_ *=*] _address_ [*:* _name_ _name_ ...]+
-****
+====
+++++
+<code>
+<b>import</b> [<i>obj</i> <b>=</b>] <i>address</i> [<b>:</b> <i>name name ...</i>]
+</code>
+++++
+====
 
 Look for a stream of Yadrol expressions, and evaluates it.
 
@@ -445,18 +473,26 @@ paths
 [[grouping]]
 ==== Grouping
 
-****
-+*(* _expr_ *)*+
-****
+====
+++++
+<code>
+<b>(</b> <i>expr</i> <b>)</b>
+</code>
+++++
+====
 
 Parentheses are used to override operator precedence.
 
 [[sequence]]
 ==== Sequence
 
-****
-+_expr_ *;* _expr_ [*;* _expr_ ...]+
-****
+====
+++++
+<code>
+<i>expr</i> <b>;</b> <i>expr</i> [<b>;</b> <i>expr</i> ...]
+</code>
+++++
+====
 
 In the sequence, the expressions are evaluated in order. The value of
 the sequence is the value of the last expression in the sequence, the
@@ -465,9 +501,13 @@ values of the preceding expressions are discarded.
 [[conditional]]
 ==== Conditional
 
-****
-+*if* _condition_ *then* _texpr_ *else* _fexpr_+
-****
+====
+++++
+<code>
+<b>if</b> <i>condition</i> <b>then</b> <i>texpr</i> <b>else</b> <i>fexpr</i>
+</code>
+++++
+====
 
 _condition_ is evaluated as a boolean. If the result is `true`, then
 _texpr_ is evaluated, otherwise _fexpr_ is evaluated.
@@ -475,9 +515,13 @@ _texpr_ is evaluated, otherwise _fexpr_ is evaluated.
 [[for-loops]]
 ==== For loops
 
-****
-+[_out_] *for* [[_index_ *,*] _item_ *in*] _container_ [*if* _condition_]+
-****
+====
+++++
+<code>
+[<i>out</i>] <b>for</b> [[<i>index</i> <b>,</b>] <i>item</i> <b>in</b>] <i>container</i> [<b>if</b> <i>condition</i>]
+</code>
+++++
+====
 
 Evaluates _container_ as a list or a map, then iterates through the
 elements to produce a list or a map.
@@ -509,11 +553,15 @@ Both _out_ and _condition_ are optional, but either one must be present.
 [[repeat-loops]]
 ==== Repeat loops
 
-****
-+*repeat* _expr_ *if* _condition_+ +
-+*repeat* _expr_ *while* _condition_+ +
-+*while* _condition_ *repeat* _expr_+
-****
+====
+++++
+<code>
+<b>repeat</b> <i>expr</i> <b>if</b> <i>condition</i><br>
+<b>repeat</b> <i>expr</i> <b>while</b> <i>condition</i><br>
+<b>while</b> <i>condition</i> <b>repeat</b> <i>expr</i>
+</code>
+++++
+====
 
 In the first form, evaluate __expr__, then evaluates _condition_ as a
 boolean. If the result of _condition_ is `true`, then evaluate _expr_
@@ -539,23 +587,31 @@ left part of the comparison can be omitted.
 [[conversion]]
 === Conversion
 
-****
-+*string* _expr_+ +
-+*boolean* _expr_+ +
-+*integer* _expr_+ +
-+*list* _expr_+ +
-+*map* _expr_+
-****
+====
+++++
+<code>
+<b>string</b> <i>expr</i><br>
+<b>boolean</b> <i>expr</i><br>
+<b>integer</b> <i>expr</i><br>
+<b>list</b> <i>expr</i><br>
+<b>map</b> <i>expr</i>
+</code>
+++++
+====
 
 Evaluate _expr_ forcing the evaluation type.
 
 [[list-constructor]]
 === List constructor
 
-****
-+*[]*+ +
-+*[* _item_ *,* _item_ *,* ... *]*+
-****
+====
+++++
+<code>
+<b>[]</b><br>
+<b>[</b> <i>item</i> <b>,</b> <i>item</i> <b>,</b> ... <b>]</b>
+</code>
+++++
+====
 
 Evaluate each _item_ expression and return a list containing the
 results.
@@ -563,10 +619,14 @@ results.
 [[map-constructor]]
 === Map constructor
 
-****
-+*{}*+ +
-+*{* _name_ *:* _item_ *,* _name_ *:* _item_ ... *}*+
-****
+====
+++++
+<code>
+<b>{}</b><br>
+<b>{</b> <i>name</i> <b>:</b> <i>item</i> <b>,</b> <i>name</i> <b>:</b> <i>item</i> ... <b>}</b>
+</code>
+++++
+====
 
 Evaluate each _item_ expression and return a map containing the results,
 the name of each item is specified by the _name_ identifiers.
@@ -574,10 +634,14 @@ the name of each item is specified by the _name_ identifiers.
 [[subscript]]
 === Subscript
 
-****
-+_container_ *[* _index_ *]*+ +
-+_map_ *.* _name_+
-****
+====
+++++
+<code>
+<i>container</i><b>[</b> <i>index</i> <b>]</b><br>
+<i>map</i> <b>.</b> <i>name</i>
+</code>
+++++
+====
 
 In the first form, _container_ and _index_ are evaluated. The returned
 value depends on the type of _container_ and of __index__:
@@ -609,11 +673,15 @@ return the element named __name__, otherwise raise an error.
 [[boolean-operators]]
 === Boolean operators
 
-****
-+_expr_ *or* _expr_+ +
-+_expr_ *and* _expr_+ +
-+*not* _expr_+
-****
+====
+++++
+<code>
+<i>expr</i> <b>or</b> <i>expr</i><br>
+<i>expr</i> <b>and</b> <i>expr</i><br>
+<b>not</b> <i>expr</i>
+</code>
+++++
+====
 
 Apply logical operations on expressions. `or` and `and`
 operators are short-circuited. The `or` operator does not evaluate
@@ -627,14 +695,18 @@ evaluates as `false`.
 [[arithmetic-comparison]]
 ==== Arithmetic comparison
 
-****
-+_left_ *==* _right_+ +
-+_left_ *!=* _right_+ +
-+_left_ *<* _right_+ +
-+_left_ *>* _right_+ +
-+_left_ *<=* _right_+ +
-+_left_ *>=* _right_+
-****
+====
+++++
+<code>
+<i>left</i> <b>==</b> <i>right</i><br>
+<i>left</i> <b>!=</b> <i>right</i><br>
+<i>left</i> <b>&lt;</b> <i>right</i><br>
+<i>left</i> <b>&gt;</b> <i>right</i><br>
+<i>left</i> <b>&lt;=</b> <i>right</i><br>
+<i>left</i> <b>&gt;=</b> <i>right</i>
+</code>
+++++
+====
 
 Evaluate _left_ and _right_ as integers, then return `true` if the
 comparison is verified, otherwise `false`.
@@ -642,10 +714,14 @@ comparison is verified, otherwise `false`.
 [[general-comparison]]
 ==== General comparison
 
-****
-+_left_ *===* _right_+ +
-+_left_ *!==* _right_+
-****
+====
+++++
+<code>
+<i>left</i> <b>===</b> <i>right</i><br>
+<i>left</i> <b>!==</b> <i>right</i>
+</code>
+++++
+====
 
 Evaluate _left_ and __right__, then return `true` if the comparison is
 verified, otherwise `false`.
@@ -661,9 +737,13 @@ are equal, and their parent scopes are the same.
 [[assignment]]
 === Assignment
 
-****
-+_lvalue_ *=* _rvalue_+
-****
+====
+++++
+<code>
+<i>lvalue</i> <b>=</b> <i>rvalue</i>
+</code>
+++++
+====
 
 Evaluate _rvalue_ and assigns the result to the _lvalue_ expression.
 
@@ -684,9 +764,13 @@ If _lvalue_ is a subscript, then the lef
 [[single-die]]
 ==== Single Die
 
-****
-+*d* _type_+
-****
+====
+++++
+<code>
+<b>d</b> <i>type</i>
+</code>
+++++
+====
 
 Evaluate _type_ and return a die roll of the specified type.
 
@@ -696,12 +780,8 @@ The roll depends on the type of _type_:
 |=======================================================================
 |*Type* |*Roll*
 |integer |A random integer between 1 and _type_, inclusive
-
 |list |A random element in the list, the list remains unchanged
-
-|map |A random entry in the map, the map remains unchanged, the result
-is a single-entry map
-
+|map |A random entry in the map, the map remains unchanged, the result is a single-entry map
 |function |Call the function with empty arguments
 |=======================================================================
 
