@@ -1,42 +1,33 @@
 :toc:
 
-[[data-types]]
 == Data types
 
-[[scalar-types]]
 === Scalar types
 
-[[undef]]
 ==== undef
 
 `undef` type has a single value: `undef`. This value usually means an
 undefined value, or an uninitialized variable.
 
-[[boolean]]
 ==== boolean
 
 `boolean` type has two values: `true` and `false`.
 
-[[integer]]
 ==== integer
 
 `integer` values are represented as 64-bit signed integers.
 
-[[string]]
 ==== string
 
 `string` are immutable sequence of Unicode characters.
 
-[[container-types]]
 ==== Container types
 
-[[list]]
 ==== list
 
 Lists are ordered collections of elements. Each element is addressed by
 its position in the list. Element positions are 1-based.
 
-[[map]]
 ==== map
 
 Maps are collections of key-value pairs. Keys are unique strings within
@@ -44,16 +35,13 @@ a map.
 
 The insert order of keys is preserved.
 
-[[functions]]
 === Functions
 
 Functions are callable expressions within their own variable scope.
 Functions are first-class values, they can be assigned and returned.
 
-[[evaluation-model]]
 == Evaluation model
 
-[[variable-scopes]]
 === Variable scopes
 
 Expressions are evaluated within the context of a variable scope. A
@@ -66,39 +54,31 @@ Yadrol creates it in the current scope.
 Some expressions spawn new variable scopes in order to evaluate
 sub-expressions.
 
-[[data-conversion]]
 === Data conversion
 
-[[conversion-to-boolean]]
 ==== Conversion to boolean
 
-[[from-undef]]
 ===== From undef
 
 `undef` converts to `false`.
 
-[[from-integer]]
 ===== From integer
 
 `0` converts to `false`, all other values convert to `true`
 
-[[from-string]]
 ===== From string
 
 The empty string converts to `false`, all other strings convert to
 `true`.
 
-[[from-list]]
 ===== From list
 
 The empty list converts to `false`, non-empty lists convert to `true`.
 
-[[from-map]]
 ===== From map
 
 The empty map converts to `false`, non-empty maps convert to `true`.
 
-[[from-function]]
 ===== From function
 
 If the function takes no argument, then its body is evaluated as a
@@ -106,22 +86,18 @@ boolean.
 
 Other functions convert to `false`.
 
-[[conversion-to-integer]]
 ==== Conversion to integer
 
-[[from-undef-1]]
 ===== From undef
 
 `undef` converts to `0`.
 
-[[from-boolean]]
 ===== From boolean
 
 `false` converts to `0`.
 
 `true` converts to `1`.
 
-[[from-string-1]]
 ===== From string
 
 Strings are converted to integer by parsing its contents assuming the
@@ -130,7 +106,6 @@ number is written in base 10.
 If the contents cannot be parsed as an integer, the the string converts
 to `0`.
 
-[[from-list-1]]
 ===== From list
 
 A list converts into the sum of each of its elements. If an element is
@@ -138,7 +113,6 @@ not an integer, then it is converted to an integer.
 
 The empty list converts to `0`
 
-[[from-map-1]]
 ===== From map
 
 A map converts into the sum of each of its values. If a value is not an
@@ -147,7 +121,6 @@ account in the conversion.
 
 The empty map converts to `0`
 
-[[from-function-1]]
 ===== From function
 
 If the function takes no argument, then its body is evaluated as an
@@ -156,27 +129,22 @@ integer.
 Other functions convert to an undefined integer. Two identical functions
 always convert to the same integer.
 
-[[conversion-to-string]]
 ==== Conversion to string
 
-[[from-undef-2]]
 ===== From undef
 
 `undef` converts to the empty string.
 
-[[from-boolean-1]]
 ===== From boolean
 
 `false` converts to the empty string.
 
 `true` converts to `"true"`.
 
-[[from-integer-1]]
 ===== From integer
 
 An integer converts to a string that represents the number in base 10.
 
-[[from-list-2]]
 ===== From list
 
 A list converts to the concatenation of each of its elements. If an
@@ -184,7 +152,6 @@ element is not a string, then it is converted to a string.
 
 The empty list converts to the empty string.
 
-[[from-map-2]]
 ===== From map
 
 A map converts to the concatenation of each of its values. If a value is
@@ -193,7 +160,6 @@ into account in the conversion.
 
 The empty map converts to the empty string.
 
-[[from-function-2]]
 ===== From function
 
 If the function takes no argument, then its body is evaluated as a
@@ -202,70 +168,59 @@ string.
 Other functions convert to an undefined string. Two identical functions
 always convert to the same string.
 
-[[conversion-to-list]]
 ===== Conversion to list
 
-[[from-undef-3]]
 ===== From undef
 
 `undef` converts into an empy list.
 
-[[from-boolean-integer-or-string]]
 ===== From boolean, integer, or string
 
 A Scalar converts into a list with a single element.
 
-[[from-map-3]]
 ===== From map
 
 A map converts into a list that contains all the values. The key insert
 order is preserved in the list.
 
-[[from-function-3]]
 ===== From function
 
 If the function takes no argument, then its body is evaluated as a list.
 
 Other functions convert to singleton list as for scalars.
 
-[[conversion-to-map]]
 ==== Conversion to map
 
-[[from-undef-4]]
 ===== From undef
 
 `undef` converts into an empy map.
 
-[[from-boolean-integer-or-string-1]]
 ===== From boolean, integer, or string
 
 A Scalar converts into a map with a single value, the key is `"_"`.
 
-[[from-list-3]]
 ===== From list
 
 A list converts into a map that contains all the elements. The keys are
 string representations of the element index.
 
-[[from-function-4]]
 ===== From function
 
 If the function takes no argument, then its body is evaluated as a map.
 
 Other functions convert to singleton map as for scalars.
 
-[[conversion-to-function]]
 ==== Conversion to function
 
 Non-function values convert into a function that takes no argument. The
 body of this function evaluates to a value equal to the original.
 
-[[operator-precedence]]
 == Operator precedence
 
 [width="50%",cols="^45%,^55%",options="header",]
 |=======================================================================
 |*Operators* |*Associative*
+|`---` |yes
 |`;` |yes
 |`=` |no
 |`if` `then` `else` `for` `in` `if` `repeat` `if` `while` |no
@@ -291,13 +246,10 @@ body of this function evaluates to a value equal to the original.
 ^2^ Subscript brackets +
 ^3^ Function call
 
-[[language-constructs]]
 == Language constructs
 
-[[literals]]
 === Literals
 
-[[undef-1]]
 ==== Undef
 
 ====
@@ -308,19 +260,17 @@ body of this function evaluates to a value equal to the original.
 ++++
 ====
 
-[[boolean-1]]
 ==== Boolean
 
 ====
 ++++
 <code>
-<p><b>false</b></p>
-<p><b>true</b></p>
+<b>false</b><br>
+<b>true</b>
 </code>
 ++++
 ====
 
-[[integer-1]]
 ==== Integer
 
 ====
@@ -331,7 +281,6 @@ body of this function evaluates to a value equal to the original.
 ++++
 ====
 
-[[string-1]]
 ==== String
 
 ====
@@ -342,7 +291,6 @@ body of this function evaluates to a value equal to the original.
 ++++
 ====
 
-[[character-escape]]
 ===== Character escape
 
 Characters may be escaped with a backslash (`\`).
@@ -356,20 +304,25 @@ Characters may be escaped with a backslash (`\`).
 |`\x` |character _x_
 |======================
 
-[[expression-interpolation]]
 ===== Expression interpolation
 
 A sequence of character enclosed by a pair of dollar signs (`$`) is
 parsed as an expression and replaced by evaluating this expression as a
 string.
 
-[[identifiers]]
 ==== Identifiers
 
 ====
 ++++
 <code>
-[A-Z_a-z][0-9A-Z_a-z]+<br>
+[A-Z_a-z][0-9A-Z_a-z]+
+</code>
+++++
+====
+
+====
+++++
+<code>
 <b>'</b>...<b>'</b>
 </code>
 ++++
@@ -383,16 +336,43 @@ quotes.
 An identifier is an expression that evaluates to the value assigned to a
 variable in the current scope or its parent.
 
-[[arithmetic-operators]]
 === Arithmetic operators
 
 ====
 ++++
 <code>
 <i>expr</i> <b>+</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <i>expr</i> <b>-</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <i>expr</i> <b>*</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <i>expr</i> <b>/</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <i>expr</i> <b>%</b> <i>expr</i>
 </code>
 ++++
@@ -411,7 +391,20 @@ arthmetic operator is applied.
 |`%` |division remainder
 |=======================
 
-[[import]]
+=== Output
+
+====
+++++
+<code>
+<b>roll</b> <i>expr</i> [<i>type</i>] [<b>"</b><i>name</i><b>"</b>]
+</code>
+++++
+====
+
+
+
+
+
 === Import
 
 ====
@@ -440,7 +433,6 @@ stream is evaluated is not merged into the current scope. Instead the
 scope is stored as an object in the variable named _obj_ in the current
 scope. The imported names are accessible through subscript constructs.
 
-[[addresses]]
 ==== Addresses
 
 The command-line tool accept the following addresses:
@@ -450,10 +442,8 @@ The command-line tool accept the following addresses:
 paths
 - URL that points to a Yadrol file
 
-[[control-structures]]
 === Control structures
 
-[[grouping]]
 ==== Grouping
 
 ====
@@ -466,8 +456,9 @@ paths
 
 Parentheses are used to override operator precedence.
 
-[[sequence]]
 ==== Sequence
+
+===== Soft sequence
 
 ====
 ++++
@@ -481,7 +472,19 @@ In the sequence, the expressions are evaluated in order. The value of
 the sequence is the value of the last expression in the sequence, the
 values of the preceding expressions are discarded.
 
-[[conditional]]
+===== Hard sequence
+
+====
+++++
+<code>
+<i>expr</i> <br><b>---</b><br> <i>expr</i> [<br><b>---</b><br> <i>expr</i> <br>...]
+</code>
+++++
+====
+
+Hard sequences are like soft sequences, each expression is evaluated one after the other all in the same scope.
+The difference is that the Yadrol application only records and outputs the result of the last expression.
+
 ==== Conditional
 
 ====
@@ -495,7 +498,6 @@ values of the preceding expressions are discarded.
 _condition_ is evaluated as a boolean. If the result is `true`, then
 _texpr_ is evaluated, otherwise _fexpr_ is evaluated.
 
-[[for-loops]]
 ==== For loops
 
 ====
@@ -533,15 +535,28 @@ left part of the comparison can be omitted.
 
 Both _out_ and _condition_ are optional, but either one must be present.
 
-[[repeat-loops]]
 ==== Repeat loops
 
 ====
 ++++
 <code>
-<b>repeat</b> <i>expr</i> <b>if</b> <i>condition</i><br>
-<b>repeat</b> <i>expr</i> <b>while</b> <i>condition</i><br>
-<b>while</b> <i>condition</i> <b>repeat</b> <i>expr</i>
+<b>repeat</b> <i>expr</i> <b>if</b> <i>condition</i>
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>repeat</b> <i>expr</i> <b>while</b> <i>condition</i> [<b>limit</b> <i>number</i>]
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>while</b> <i>condition</i> <b>repeat</b> <i>expr</i> [<b>limit</b> <i>number</i>]
 </code>
 ++++
 ====
@@ -564,19 +579,49 @@ scope as parent. In the first and second forms the result of the last
 evaluation of _expr_ is accessible to _cond_ through the variable named
 `_`.
 
+Repeat loops cand be limited with the `limit` clause.
+_limit_ must be an integer literal, it is not an evaluated expression.
+
 If _condition_ is a comparison between _item_ and something, then the
 left part of the comparison can be omitted.
 
-[[conversion]]
 === Conversion
 
 ====
 ++++
 <code>
 <b>string</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <b>boolean</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <b>integer</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <b>list</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <b>map</b> <i>expr</i>
 </code>
 ++++
@@ -584,13 +629,19 @@ left part of the comparison can be omitted.
 
 Evaluate _expr_ forcing the evaluation type.
 
-[[list-constructor]]
 === List constructor
 
 ====
 ++++
 <code>
 <b>[]</b><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <b>[</b> <i>item</i> <b>,</b> <i>item</i> <b>,</b> ... <b>]</b>
 </code>
 ++++
@@ -599,13 +650,19 @@ Evaluate _expr_ forcing the evaluation type.
 Evaluate each _item_ expression and return a list containing the
 results.
 
-[[map-constructor]]
 === Map constructor
 
 ====
 ++++
 <code>
 <b>{}</b><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <b>{</b> <i>name</i> <b>:</b> <i>item</i> <b>,</b> <i>name</i> <b>:</b> <i>item</i> ... <b>}</b>
 </code>
 ++++
@@ -614,13 +671,40 @@ results.
 Evaluate each _item_ expression and return a map containing the results,
 the name of each item is specified by the _name_ identifiers.
 
-[[subscript]]
+=== Lambda
+
+====
+++++
+<code>
+<b>fun (</b> [ <i>name</i><b>,</b> ... [<i>name</i> <b>:</b> <i>val</i><b>,</b> ... ] ] <b>) {</b> <i>body</i> <b>}</b>
+</code>
+++++
+====
+
+
+=== Call
+
+====
+++++
+<code>
+<i>expr</i> <b>(</b> [ <i>val</i><b>,</b> ... [<i>name</i> <b>:</b> <i>val</i><b>,</b> ... ] ] <b>)</b>
+</code>
+++++
+====
+
 === Subscript
 
 ====
 ++++
 <code>
 <i>container</i><b>[</b> <i>index</i> <b>]</b><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <i>map</i> <b>.</b> <i>name</i>
 </code>
 ++++
@@ -653,14 +737,27 @@ expression raises an error.
 In the second form, _name_ is an identifier. If _map_ is a map, then
 return the element named __name__, otherwise raise an error.
 
-[[boolean-operators]]
 === Boolean operators
 
 ====
 ++++
 <code>
 <i>expr</i> <b>or</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <i>expr</i> <b>and</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <b>not</b> <i>expr</i>
 </code>
 ++++
@@ -672,20 +769,53 @@ the right operand if the left operand evaluates as `true`. The `and`
 operator does not evaluate the right operand if the left operand
 evaluates as `false`.
 
-[[comparison-operators]]
 === Comparison operators
 
-[[arithmetic-comparison]]
 ==== Arithmetic comparison
 
 ====
 ++++
 <code>
 <i>left</i> <b>==</b> <i>right</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <i>left</i> <b>!=</b> <i>right</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <i>left</i> <b>&lt;</b> <i>right</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <i>left</i> <b>&gt;</b> <i>right</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <i>left</i> <b>&lt;=</b> <i>right</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <i>left</i> <b>&gt;=</b> <i>right</i>
 </code>
 ++++
@@ -694,13 +824,19 @@ evaluates as `false`.
 Evaluate _left_ and _right_ as integers, then return `true` if the
 comparison is verified, otherwise `false`.
 
-[[general-comparison]]
 ==== General comparison
 
 ====
 ++++
 <code>
 <i>left</i> <b>===</b> <i>right</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
 <i>left</i> <b>!==</b> <i>right</i>
 </code>
 ++++
@@ -717,7 +853,6 @@ names and each corresponding element is equal. Functions are considered
 equal, if and only if their argument sets are equal, and their bodies
 are equal, and their parent scopes are the same.
 
-[[assignment]]
 === Assignment
 
 ====
@@ -730,21 +865,27 @@ are equal, and their parent scopes are the same.
 
 Evaluate _rvalue_ and assigns the result to the _lvalue_ expression.
 
-[[variable]]
 ==== Variable
 
 If _lvalue_ is an identifier, then the value is stored in the specified
 variable in the current scope.
 
-[[subscript-1]]
 ==== Subscript
 
-If _lvalue_ is a subscript, then the lef
+If _lvalue_ is a subscript, then the value is stored in the container specified by the subscript.
 
-[[dice]]
+==== List constructor
+
+If _lvalue_ is a list constructor, then _rvalue_ is converted into a list.
+Each value of this list is then assigned to the corresponding element of _lvalue_.
+
+==== Map constructor
+
+If _lvalue_ is a map constructor, then _rvalue_ is converted into a map.
+Each value of this map is then assigned to the element of _lvalue_ with the same name.
+
 === Dice
 
-[[single-die]]
 ==== Single Die
 
 ====
@@ -776,12 +917,242 @@ The space between the `d` operator and the die type is unnecessary for the follo
 - an expression between parentheses
 - an identifier that starts with an uppercase letter
 
-[[multiple-dice]]
 ==== Multiple dice
 
+====
+++++
+<code>
+<i>number</i> <b>d</b> <i>type</i>
+</code>
+++++
+====
 
-[[native]]
+Evaluate _number_ as an integer and roll as many dice of type _type_, then return a list of length _number_ with all the results.
+
+The roll procedure depends on _type_ and follows the same rules as in single die.
+
+If _type_ is a function, and this function accepts an argument named `N`, then this function is called with _number_ as argument.
+It is the function responsibility to return a list of size _number_.
+
+===== Space before `d`
+
+The space between _number_ and the `d` operator is unnecessary for the following constructs:
+- an integer literal
+- a list or map constructor
+- an expression between parentheses
+- an identifier that ends with an uppercase letter
+
+=== Draw
+
+====
+++++
+<code>
+<b>draw</b> [<i>number</i>] <b>from</b> <i>expr</i>
+</code>
+++++
+====
+
+Evaluate _expr_ as a list, then randomly selects one or several elements.
+The returned elements are removed from _expr_.
+
+If _number_ is omitted, then only one element is drawn and returned.
+
+If _number_ is specified, then a list is returned with the drawn elements.
+
 === Native
 
-[[scopes]]
+====
+++++
+<code>
+<b>native</b> <i>class</i>
+</code>
+++++
+====
+
+Evaluate an expression written in native Java.
+The fully qualified name of the Java class is specified by the identifier _class_.
+This class must implement `org.phatonin.yadrol.core.Expression`.
+
 === Scopes
+
+====
+++++
+<code>
+<b>local</b>
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>outer</b>
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>global</b>
+</code>
+++++
+====
+
+Return a variable scope as a map.
+Changes in the map are reflected on the scope, and vice versa.
+
+`local` returns the current variable scope.
+`outer` returns the parent of the current variable scope.
+`global` returns the root variable scope.
+
+=== Best of
+
+====
+++++
+<code>
+<b>highest</b> [_number_] <b>of</b> _expr_
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>lowest</b> [_number_] <b>of</b> _expr_
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>first</b> [_number_] <b>of</b> _expr_
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>last</b> [_number_] <b>of</b> _expr_
+</code>
+++++
+====
+
+Evaluate _expr_ as a list, then selects one or several elements.
+
+If _number_ is omitted, then the result is the selected element in _expr_.
+If _expr_ is empty, then return `undef`.
+
+If _number_ is specified, the result is a list of size at most _number_ with the selected elements.
+The result list may be lower than _number_ if _expr_ has not enough elements.
+The elements in the result are in the same order than the original _expr_ list.
+
+
+=== Append
+
+====
+++++
+<code>
+<i>head</i> <b>&lt;&lt;</b> <i>tail</i>
+</code>
+++++
+====
+
+Evaluate _head_ and _tail_.
+If _head_ is a list, then convert _tail_ into a list and appends all its elements to the end of _head_.
+
+If _head_ is a map, then convert _tail_ into a map and appends all its entries to _head_.
+If an entry with the same name already exists in _head_ then it is updated with the value in _tail_.
+
+The return value is the modified _head_.
+
+=== Range
+
+====
+++++
+<code>
+<i>start</i> <b>..</b> <i>end</i>
+</code>
+++++
+====
+
+Evaluate _start_ and _end_ as integers, then return a list with all values in the range between _start_ and _end_.
+_start_ and _end_ are included.
+
+If _start_ is lower than _end_, then the result contains all values in ascending order.
+
+If _start_ is greater than _end_, then the result contains all values in descending order.
+
+If _start_ equals _end_, then the result is a single element list.
+
+=== Count
+
+====
+++++
+<code>
+<b>count</b> <i>expr</i>
+</code>
+++++
+====
+
+Evaluate _expr_, then return its size.
+The size of a value depends on its type:
+
+[width="30%",cols="^50%,^50%",options="header",]
+|=======================================================================
+|*Type* |*Size*
+|`undef` | `0`
+|scalar (integer, string, boolean) | `1`
+|list | number of elements
+|map | number of entries
+|=======================================================================
+
+=== List reorder
+
+====
+++++
+<code>
+<b>sorted</b> <i>expr</i>
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>reversed</b> <i>expr</i>
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>shuffled</b> <i>expr</i>
+</code>
+++++
+====
+
+Evaluate _expr_ as a list, then returns a new list containing the same elements in the specified order:
+
+[width="30%",cols="^50%,^50%",options="header",]
+|=======================================================================
+|*Specification* |*Order*
+|`sorted` | sorted in ascending order
+|`reversed` | reverse order of the original list
+|`shuffled` | random order
+|=======================================================================
+
+
+
+////
+====
+++++
+<code>
+</code>
+++++
+====
+////
+
