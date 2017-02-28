@@ -401,6 +401,22 @@ arthmetic operator is applied.
 ++++
 ====
 
+====
+++++
+<code>
+<b>sample</b> <i>expr</i> [<i>type</i>] [<b>"</b><i>name</i><b>"</b>]
+</code>
+++++
+====
+
+Require to the Yadrol application the output of the evaluation of _expr_.
+`roll` specifies a single evaluation output, `sample` specifies a multiple evaluation with a distribution output.
+
+_type_ is one of `boolean`, `string`, `integer`, `list` or `map`.
+If specified, then the application will coerce the evaluation type.
+
+_name_ is a string that is used by the application to display the output.
+If omitted, then the application will generate one based on _expr_.
 
 
 
@@ -676,10 +692,15 @@ the name of each item is specified by the _name_ identifiers.
 ====
 ++++
 <code>
-<b>fun (</b> [ <i>name</i><b>,</b> ... [<i>name</i> <b>:</b> <i>val</i><b>,</b> ... ] ] <b>) {</b> <i>body</i> <b>}</b>
+<b>fun (</b> [ <i>name</i><b>,</b> ... [<i>name</i> <b>:</b> <i>defval</i><b>,</b> ... ] ] <b>) {</b> <i>body</i> <b>}</b>
 </code>
 ++++
 ====
+
+Create a function where _name_ are argument identifiers, and _body_ is the function body expression.
+Default values can be specified with _defval_ expressions.
+Default values are evaluated immediately in the current scope.
+_body_ is evaluated each time the function is called with a fresh scope with the current scope as parent.
 
 
 === Call
@@ -687,10 +708,12 @@ the name of each item is specified by the _name_ identifiers.
 ====
 ++++
 <code>
-<i>expr</i> <b>(</b> [ <i>val</i><b>,</b> ... [<i>name</i> <b>:</b> <i>val</i><b>,</b> ... ] ] <b>)</b>
+<i>expr</i> <b>(</b> [ <i>pos</i><b>,</b> ... [<i>name</i> <b>:</b> <i>val</i><b>,</b> ... ] ] <b>)</b>
 </code>
 ++++
 ====
+
+Evaluate _expr_ as a function and call it with _pos_ expressions as positional arguments, and _name_ identifiers and _val_ expressions as named arguments.
 
 === Subscript
 
