@@ -1,34 +1,35 @@
+:toclevels: 3
 :toc:
 
 == Data types
 
 === Scalar types
 
-==== undef
+==== Undef
 
 `undef` type has a single value: `undef`. This value usually means an
 undefined value, or an uninitialized variable.
 
-==== boolean
+==== Boolean
 
 `boolean` type has two values: `true` and `false`.
 
-==== integer
+==== Integer
 
 `integer` values are represented as 64-bit signed integers.
 
-==== string
+==== String
 
 `string` are immutable sequence of Unicode characters.
 
-==== Container types
+=== Container types
 
-==== list
+==== List
 
 Lists are ordered collections of elements. Each element is addressed by
 its position in the list. Element positions are 1-based.
 
-==== map
+==== Map
 
 Maps are collections of key-value pairs. Keys are unique strings within
 a map.
@@ -56,7 +57,7 @@ sub-expressions.
 
 === Data conversion
 
-==== Conversion to boolean
+==== To boolean
 
 ===== From undef
 
@@ -86,7 +87,7 @@ boolean.
 
 Other functions convert to `false`.
 
-==== Conversion to integer
+==== To integer
 
 ===== From undef
 
@@ -129,7 +130,7 @@ integer.
 Other functions convert to an undefined integer. Two identical functions
 always convert to the same integer.
 
-==== Conversion to string
+==== To string
 
 ===== From undef
 
@@ -168,7 +169,7 @@ string.
 Other functions convert to an undefined string. Two identical functions
 always convert to the same string.
 
-===== Conversion to list
+==== To list
 
 ===== From undef
 
@@ -189,7 +190,7 @@ If the function takes no argument, then its body is evaluated as a list.
 
 Other functions convert to singleton list as for scalars.
 
-==== Conversion to map
+==== To map
 
 ===== From undef
 
@@ -210,43 +211,27 @@ If the function takes no argument, then its body is evaluated as a map.
 
 Other functions convert to singleton map as for scalars.
 
-==== Conversion to function
+==== To function
 
 Non-function values convert into a function that takes no argument. The
 body of this function evaluates to a value equal to the original.
 
-== Operator precedence
-
-[width="50%",cols="^45%,^55%",options="header",]
-|=======================================================================
-|*Operators* |*Associative*
-|`---` |yes
-|`;` |yes
-|`=` |no
-|`if` `then` `else` `for` `in` `if` `repeat` `if` `while` |no
-|`or` |yes
-|`and` |yes
-|`not` |no
-|`===` `!==` `==` `!=` `>` `<` `>=` `<=` |no
-|`in` |no
-|`<<` |no
-|`..` |no
-|`+` `-` |yes
-|`*` ` ` `%` |yes
-|`+` `-`^1^ |no
-|`highest` `lowest` `first` `mast` `of` |no
-|`draw` |no
-|`d` |no
-|`count` `sorted` `reversed` `shuffled` `string` `boolean` `integer`
-`list` `map` `count` `count` `count` `count` `count` |no
-|`.` `[]`^2^  `()`^3^ |yes
-|=======================================================================
-
-^1^ Unary sign operators +
-^2^ Subscript brackets +
-^3^ Function call
-
 == Language constructs
+
+This section details the Yadrol language constructs.
+Each construct starts with the syntax of this construct in a block:
+
+====
+++++
+<code>
+<b>reserved</b> <i>placeholder</i> [ <i>optional</i> ]
+</code>
+++++
+====
+
+Reserved words, symbols and operators are denoted in *bold*.
+Placeholders and variable parts of the construct are denoted in _italics_.
+Optional parts are enclosed between square brackets (`[]`).
 
 === Literals
 
@@ -310,7 +295,7 @@ A sequence of character enclosed by a pair of dollar signs (`$`) is
 parsed as an expression and replaced by evaluating this expression as a
 string.
 
-==== Identifiers
+=== Identifier
 
 ====
 ++++
@@ -336,12 +321,12 @@ quotes.
 An identifier is an expression that evaluates to the value assigned to a
 variable in the current scope or its parent.
 
-=== Arithmetic operators
+=== List constructor
 
 ====
 ++++
 <code>
-<i>expr</i> <b>+</b> <i>expr</i><br>
+<b>[]</b><br>
 </code>
 ++++
 ====
@@ -349,7 +334,20 @@ variable in the current scope or its parent.
 ====
 ++++
 <code>
-<i>expr</i> <b>-</b> <i>expr</i><br>
+<b>[</b> <i>item</i> <b>,</b> <i>item</i> <b>,</b> ... <b>]</b>
+</code>
+++++
+====
+
+Evaluate each _item_ expression and return a list containing the
+results.
+
+=== Map constructor
+
+====
+++++
+<code>
+<b>{}</b><br>
 </code>
 ++++
 ====
@@ -357,7 +355,47 @@ variable in the current scope or its parent.
 ====
 ++++
 <code>
-<i>expr</i> <b>*</b> <i>expr</i><br>
+<b>{</b> <i>name</i> <b>:</b> <i>item</i> <b>,</b> <i>name</i> <b>:</b> <i>item</i> ... <b>}</b>
+</code>
+++++
+====
+
+Evaluate each _item_ expression and return a map containing the results,
+the name of each item is specified by the _name_ identifiers.
+
+=== Lambda
+
+====
+++++
+<code>
+<b>fun (</b> [ <i>name</i><b>,</b> ... [<i>name</i> <b>:</b> <i>defval</i><b>,</b> ... ] ] <b>) {</b> <i>body</i> <b>}</b>
+</code>
+++++
+====
+
+Create a function where _name_ are argument identifiers, and _body_ is the function body expression.
+Default values can be specified with _defval_ expressions.
+Default values are evaluated immediately in the current scope.
+_body_ is evaluated each time the function is called with a fresh scope with the current scope as parent.
+
+=== Call
+
+====
+++++
+<code>
+<i>expr</i> <b>(</b> [ <i>pos</i><b>,</b> ... [<i>name</i> <b>:</b> <i>val</i><b>,</b> ... ] ] <b>)</b>
+</code>
+++++
+====
+
+Evaluate _expr_ as a function and call it with _pos_ expressions as positional arguments, and _name_ identifiers and _val_ expressions as named arguments.
+
+=== Subscript
+
+====
+++++
+<code>
+<i>container</i><b>[</b> <i>index</i> <b>]</b><br>
 </code>
 ++++
 ====
@@ -365,98 +403,68 @@ variable in the current scope or its parent.
 ====
 ++++
 <code>
-<i>expr</i> <b>/</b> <i>expr</i><br>
+<i>map</i> <b>.</b> <i>name</i>
 </code>
 ++++
 ====
+
+In the first form, _container_ and _index_ are evaluated. The returned
+value depends on the type of _container_ and of __index__:
+
+If _container_ is a list, and _index_ an integer, then return the
+element in the list at position __index__. The list position start at 1,
+the first element has position 1. If _index_ is zero or negative, or if
+_index_ is greater than the length of the list, then the subscript
+expression raises an error.
+
+If _container_ is a map, and _index_ a string, then return the element
+in the map named __index__. If there is no element in the map named
+__index__, then return `undef`.
+
+If _index_ is a list, then return a list with as many elements in
+__index__. Each element is the subscript of _container_ with the _index_
+element.
+
+If _index_ is a map, then return a map with the same names as in
+__index__. Each element is the subscript of _container_ with the _index_
+element.
+
+If _index_ is `undef`, a boolean, or a function, then the subscript
+expression raises an error.
+
+In the second form, _name_ is an identifier. If _map_ is a map, then
+return the element named __name__, otherwise raise an error.
+
+=== Assignment
 
 ====
 ++++
 <code>
-<i>expr</i> <b>%</b> <i>expr</i>
+<i>lvalue</i> <b>=</b> <i>rvalue</i>
 </code>
 ++++
 ====
 
-The left and right expressions are evaluated as integers, then the
-arthmetic operator is applied.
+Evaluate _rvalue_ and assigns the result to the _lvalue_ expression.
 
-[cols="^,^",options="header",]
-|=======================
-|*Operator* |*Operation*
-|`+` |addition
-|`-` |substraction
-|`*` |multiplication
-|`/` |integer division
-|`%` |division remainder
-|=======================
+==== To variable
 
-=== Output
+If _lvalue_ is an identifier, then the value is stored in the specified
+variable in the current scope.
 
-====
-++++
-<code>
-<b>roll</b> <i>expr</i> [<i>type</i>] [<b>"</b><i>name</i><b>"</b>]
-</code>
-++++
-====
+==== To subscript
 
-====
-++++
-<code>
-<b>sample</b> <i>expr</i> [<i>type</i>] [<b>"</b><i>name</i><b>"</b>]
-</code>
-++++
-====
+If _lvalue_ is a subscript, then the value is stored in the container specified by the subscript.
 
-Require to the Yadrol application the output of the evaluation of _expr_.
-`roll` specifies a single evaluation output, `sample` specifies a multiple evaluation with a distribution output.
+==== To list constructor
 
-_type_ is one of `boolean`, `string`, `integer`, `list` or `map`.
-If specified, then the application will coerce the evaluation type.
+If _lvalue_ is a list constructor, then _rvalue_ is converted into a list.
+Each value of this list is then assigned to the corresponding element of _lvalue_.
 
-_name_ is a string that is used by the application to display the output.
-If omitted, then the application will generate one based on _expr_.
+==== To map constructor
 
-
-
-
-=== Import
-
-====
-++++
-<code>
-<b>import</b> [<i>obj</i> <b>=</b>] <i>address</i> [<b>:</b> <i>name name ...</i>]
-</code>
-++++
-====
-
-Look for a stream of Yadrol expressions, and evaluates it.
-
-_address_ is an identifier that represents the location where Yadrol
-will look for the stream.
-
-The expression in the stream is evaluated in a fresh scope, then this
-scope is merged in the current scope. Therefore the imported variables
-will not be visible outside the current scope.
-
-_name_ are identifiers that specify the names in the import scope that
-will be merged. If no name is specified, then all variables are visible
-in the current scope.
-
-_obj_ is an identifier, if it is specified then the scope in which the
-stream is evaluated is not merged into the current scope. Instead the
-scope is stored as an object in the variable named _obj_ in the current
-scope. The imported names are accessible through subscript constructs.
-
-==== Addresses
-
-The command-line tool accept the following addresses:
-
-- standard library name, see XXX
-- path to a Yadrol file, relative paths will be searched in the input
-paths
-- URL that points to a Yadrol file
+If _lvalue_ is a map constructor, then _rvalue_ is converted into a map.
+Each value of this map is then assigned to the element of _lvalue_ with the same name.
 
 === Control structures
 
@@ -601,165 +609,6 @@ _limit_ must be an integer literal, it is not an evaluated expression.
 If _condition_ is a comparison between _item_ and something, then the
 left part of the comparison can be omitted.
 
-=== Conversion
-
-====
-++++
-<code>
-<b>string</b> <i>expr</i><br>
-</code>
-++++
-====
-
-====
-++++
-<code>
-<b>boolean</b> <i>expr</i><br>
-</code>
-++++
-====
-
-====
-++++
-<code>
-<b>integer</b> <i>expr</i><br>
-</code>
-++++
-====
-
-====
-++++
-<code>
-<b>list</b> <i>expr</i><br>
-</code>
-++++
-====
-
-====
-++++
-<code>
-<b>map</b> <i>expr</i>
-</code>
-++++
-====
-
-Evaluate _expr_ forcing the evaluation type.
-
-=== List constructor
-
-====
-++++
-<code>
-<b>[]</b><br>
-</code>
-++++
-====
-
-====
-++++
-<code>
-<b>[</b> <i>item</i> <b>,</b> <i>item</i> <b>,</b> ... <b>]</b>
-</code>
-++++
-====
-
-Evaluate each _item_ expression and return a list containing the
-results.
-
-=== Map constructor
-
-====
-++++
-<code>
-<b>{}</b><br>
-</code>
-++++
-====
-
-====
-++++
-<code>
-<b>{</b> <i>name</i> <b>:</b> <i>item</i> <b>,</b> <i>name</i> <b>:</b> <i>item</i> ... <b>}</b>
-</code>
-++++
-====
-
-Evaluate each _item_ expression and return a map containing the results,
-the name of each item is specified by the _name_ identifiers.
-
-=== Lambda
-
-====
-++++
-<code>
-<b>fun (</b> [ <i>name</i><b>,</b> ... [<i>name</i> <b>:</b> <i>defval</i><b>,</b> ... ] ] <b>) {</b> <i>body</i> <b>}</b>
-</code>
-++++
-====
-
-Create a function where _name_ are argument identifiers, and _body_ is the function body expression.
-Default values can be specified with _defval_ expressions.
-Default values are evaluated immediately in the current scope.
-_body_ is evaluated each time the function is called with a fresh scope with the current scope as parent.
-
-
-=== Call
-
-====
-++++
-<code>
-<i>expr</i> <b>(</b> [ <i>pos</i><b>,</b> ... [<i>name</i> <b>:</b> <i>val</i><b>,</b> ... ] ] <b>)</b>
-</code>
-++++
-====
-
-Evaluate _expr_ as a function and call it with _pos_ expressions as positional arguments, and _name_ identifiers and _val_ expressions as named arguments.
-
-=== Subscript
-
-====
-++++
-<code>
-<i>container</i><b>[</b> <i>index</i> <b>]</b><br>
-</code>
-++++
-====
-
-====
-++++
-<code>
-<i>map</i> <b>.</b> <i>name</i>
-</code>
-++++
-====
-
-In the first form, _container_ and _index_ are evaluated. The returned
-value depends on the type of _container_ and of __index__:
-
-If _container_ is a list, and _index_ an integer, then return the
-element in the list at position __index__. The list position start at 1,
-the first element has position 1. If _index_ is zero or negative, or if
-_index_ is greater than the length of the list, then the subscript
-expression raises an error.
-
-If _container_ is a map, and _index_ a string, then return the element
-in the map named __index__. If there is no element in the map named
-__index__, then return `undef`.
-
-If _index_ is a list, then return a list with as many elements in
-__index__. Each element is the subscript of _container_ with the _index_
-element.
-
-If _index_ is a map, then return a map with the same names as in
-__index__. Each element is the subscript of _container_ with the _index_
-element.
-
-If _index_ is `undef`, a boolean, or a function, then the subscript
-expression raises an error.
-
-In the second form, _name_ is an identifier. If _map_ is a map, then
-return the element named __name__, otherwise raise an error.
-
 === Boolean operators
 
 ====
@@ -876,40 +725,64 @@ names and each corresponding element is equal. Functions are considered
 equal, if and only if their argument sets are equal, and their bodies
 are equal, and their parent scopes are the same.
 
-=== Assignment
+=== Arithmetic operators
 
 ====
 ++++
 <code>
-<i>lvalue</i> <b>=</b> <i>rvalue</i>
+<i>expr</i> <b>+</b> <i>expr</i><br>
 </code>
 ++++
 ====
 
-Evaluate _rvalue_ and assigns the result to the _lvalue_ expression.
+====
+++++
+<code>
+<i>expr</i> <b>-</b> <i>expr</i><br>
+</code>
+++++
+====
 
-==== Variable
+====
+++++
+<code>
+<i>expr</i> <b>*</b> <i>expr</i><br>
+</code>
+++++
+====
 
-If _lvalue_ is an identifier, then the value is stored in the specified
-variable in the current scope.
+====
+++++
+<code>
+<i>expr</i> <b>/</b> <i>expr</i><br>
+</code>
+++++
+====
 
-==== Subscript
+====
+++++
+<code>
+<i>expr</i> <b>%</b> <i>expr</i>
+</code>
+++++
+====
 
-If _lvalue_ is a subscript, then the value is stored in the container specified by the subscript.
+The left and right expressions are evaluated as integers, then the
+arthmetic operator is applied.
 
-==== List constructor
-
-If _lvalue_ is a list constructor, then _rvalue_ is converted into a list.
-Each value of this list is then assigned to the corresponding element of _lvalue_.
-
-==== Map constructor
-
-If _lvalue_ is a map constructor, then _rvalue_ is converted into a map.
-Each value of this map is then assigned to the element of _lvalue_ with the same name.
+[cols="^,^",options="header",]
+|=======================
+|*Operator* |*Operation*
+|`+` |addition
+|`-` |substraction
+|`*` |multiplication
+|`/` |integer division
+|`%` |division remainder
+|=======================
 
 === Dice
 
-==== Single Die
+==== Single die
 
 ====
 ++++
@@ -981,53 +854,6 @@ The returned elements are removed from _expr_.
 If _number_ is omitted, then only one element is drawn and returned.
 
 If _number_ is specified, then a list is returned with the drawn elements.
-
-=== Native
-
-====
-++++
-<code>
-<b>native</b> <i>class</i>
-</code>
-++++
-====
-
-Evaluate an expression written in native Java.
-The fully qualified name of the Java class is specified by the identifier _class_.
-This class must implement `org.phatonin.yadrol.core.Expression`.
-
-=== Scopes
-
-====
-++++
-<code>
-<b>local</b>
-</code>
-++++
-====
-
-====
-++++
-<code>
-<b>outer</b>
-</code>
-++++
-====
-
-====
-++++
-<code>
-<b>global</b>
-</code>
-++++
-====
-
-Return a variable scope as a map.
-Changes in the map are reflected on the scope, and vice versa.
-
-`local` returns the current variable scope.
-`outer` returns the parent of the current variable scope.
-`global` returns the root variable scope.
 
 === Best of
 
@@ -1168,6 +994,176 @@ Evaluate _expr_ as a list, then returns a new list containing the same elements 
 |`shuffled` | random order
 |=======================================================================
 
+=== Conversion
+
+====
+++++
+<code>
+<b>string</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>boolean</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>integer</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>list</b> <i>expr</i><br>
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>map</b> <i>expr</i>
+</code>
+++++
+====
+
+Evaluate _expr_ forcing the evaluation type.
+
+
+
+
+
+
+
+
+
+
+
+
+=== Output
+
+====
+++++
+<code>
+<b>roll</b> <i>expr</i> [<i>type</i>] [<b>"</b><i>name</i><b>"</b>]
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>sample</b> <i>expr</i> [<i>type</i>] [<b>"</b><i>name</i><b>"</b>]
+</code>
+++++
+====
+
+Require to the Yadrol application the output of the evaluation of _expr_.
+`roll` specifies a single evaluation output, `sample` specifies a multiple evaluation with a distribution output.
+
+_type_ is one of `boolean`, `string`, `integer`, `list` or `map`.
+If specified, then the application will coerce the evaluation type.
+
+_name_ is a string that is used by the application to display the output.
+If omitted, then the application will generate one based on _expr_.
+
+
+
+
+=== Import
+
+====
+++++
+<code>
+<b>import</b> [<i>obj</i> <b>=</b>] <i>address</i> [<b>:</b> <i>name name ...</i>]
+</code>
+++++
+====
+
+Look for a stream of Yadrol expressions, and evaluates it.
+
+_address_ is an identifier that represents the location where Yadrol
+will look for the stream.
+
+The expression in the stream is evaluated in a fresh scope, then this
+scope is merged in the current scope. Therefore the imported variables
+will not be visible outside the current scope.
+
+_name_ are identifiers that specify the names in the import scope that
+will be merged. If no name is specified, then all variables are visible
+in the current scope.
+
+_obj_ is an identifier, if it is specified then the scope in which the
+stream is evaluated is not merged into the current scope. Instead the
+scope is stored as an object in the variable named _obj_ in the current
+scope. The imported names are accessible through subscript constructs.
+
+==== Addresses
+
+The command-line tool accept the following addresses:
+
+- standard library name, see XXX
+- path to a Yadrol file, relative paths will be searched in the input
+paths
+- URL that points to a Yadrol file
+
+
+=== Native
+
+====
+++++
+<code>
+<b>native</b> <i>class</i>
+</code>
+++++
+====
+
+Evaluate an expression written in native Java.
+The fully qualified name of the Java class is specified by the identifier _class_.
+This class must implement `org.phatonin.yadrol.core.Expression`.
+
+=== Scopes
+
+====
+++++
+<code>
+<b>local</b>
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>outer</b>
+</code>
+++++
+====
+
+====
+++++
+<code>
+<b>global</b>
+</code>
+++++
+====
+
+Return a variable scope as a map.
+Changes in the map are reflected on the scope, and vice versa.
+
+`local` returns the current variable scope.
+`outer` returns the parent of the current variable scope.
+`global` returns the root variable scope.
+
 
 
 ////
@@ -1179,3 +1175,35 @@ Evaluate _expr_ as a list, then returns a new list containing the same elements 
 ====
 ////
 
+
+== Operator precedence
+
+[width="50%",cols="^45%,^55%",options="header",]
+|=======================================================================
+|*Operators* |*Associative*
+|`---` |yes
+|`;` |yes
+| `import` `roll` `sample` | no
+|`=` |no
+|`if` `then` `else` `for` `in` `if` `repeat` `if` `while` |no
+|`or` |yes
+|`and` |yes
+|`not` |no
+|`===` `!==` `==` `!=` `>` `<` `>=` `<=` |no
+|`in` |no
+|`<<` |no
+|`..` |no
+|`+` `-` |yes
+|`*` ` ` `%` |yes
+|`+` `-` ^1^ |no
+|`highest` `lowest` `first` `last` `of` |no
+|`draw` |no
+|`d` |no
+|`count` `sorted` `reversed` `shuffled` `string` `boolean` `integer`
+`list` `map` |no
+|`.` `[]`^2^  `()`^3^ |yes
+|=======================================================================
+
+^1^ Unary sign operators +
+^2^ Subscript brackets +
+^3^ Function call
